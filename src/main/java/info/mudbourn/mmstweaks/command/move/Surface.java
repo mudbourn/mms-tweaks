@@ -1,13 +1,24 @@
 package info.mudbourn.mmstweaks.command.move;
 
 import net.minecraft.core.BlockPos;
+import java.util.function.Consumer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class Surface {
 
     private Surface() {
+    }
+
+    // Loads the column's chunk and the chunks within radius off the main thread, then hands its standing y, or null, to then on the server thread.
+    public static void standingYLater(ServerLevel level, int x, int z, int radius, Consumer<Integer> then) {
+        level.getChunkSource().addTicketAndLoadWithRadius(TicketType.PORTAL, new ChunkPos(x >> 4, z >> 4), radius).whenCompleteAsync(
+            (loaded, error) -> then.accept(error == null ? standingY(level, x, z) : null),
+            level.getServer()
+        );
     }
 
     // Standing y for a column, or null when nothing safe is there.
