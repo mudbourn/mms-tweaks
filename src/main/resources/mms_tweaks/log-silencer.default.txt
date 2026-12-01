@@ -84,7 +84,7 @@ PillagerEntityMixin
 ^Timed out waiting for world statistics
 ^(Initial datapack load took|Game took .* seconds to start|Total time to load game|Time from main menu to in-game)
 # Uproot dead hooks not yet tagged in dead-hooks.txt; still listed in the junk file
-^Dead hook: .*(FarmBlockMixin\.knot\$onFarmlandTrample|BowAttackGoalMixin|PlayerEntityRendererMixin\.armPose_crossbowHold_RWA|MultiNoiseBiomeSourceRouteMixin|NewYggdrasilUserApiServiceMixin|FileToIdConverterMixin|LanguageReaderMixin|WeatherEffectRendererMixin|EnvironmentAttributeSystemMixin|ParticleGroupMixin|LevelExtractorMixin\.replaceBlockEntityIteration|ItemInHandRendererMixin\.KielsonsAPI)
+^Dead hook: .*(FarmBlockMixin\.knot\$onFarmlandTrample|BowAttackGoalMixin|PlayerEntityRendererMixin\.armPose_crossbowHold_RWA|MultiNoiseBiomeSourceRouteMixin|NewYggdrasilUserApiServiceMixin|FileToIdConverterMixin|LanguageReaderMixin|WeatherEffectRendererMixin|EnvironmentAttributeSystemMixin|ParticleGroupMixin|LevelExtractorMixin\.replaceBlockEntityIteration|ItemInHandRendererMixin\.KielsonsAPI|essentialpatcher/mixin/telemetry/TelemetryManagerMixin|essentialpatcher/mixin/cosmetics/ParticleSystemMixin)
 # known failures, kept out of latest.log (see junk for the stack)
 ^\[worldgen-init\] bootstrap failed
 ^TerraBlender is installed but its surface rule API could not be reached
@@ -122,11 +122,22 @@ info:^Trying to read layer file
 info:^Preparing spawn area: \d+%$
 info:^[a-z0-9_]+: (true|false|-?\d+(\.\d+)?)$
 info:^[ A-Z|_/\\()=-]{6,}$
-# Periodic performance telemetry; [client-lag] lines that flag a problem stay in latest.log.
+# Periodic performance telemetry; Ferrite's [client-lag] marks WARN at 55-59 fps, so only a minimum under 40 fps stays in latest.log.
 info:^\[(mspt|light|server-tick-phase|worldtick|entity-tick|movement-internals|monster-phase|target-scan|goal-selector|move-control|look-control|physics-dispatch|cramming-dispatch|block-tick|fluid-tick|entity-query|entity-query-cache|collider-skip|nav-[a-z]+|entity-render|prechunk|chunkgen-features)\]
-info:^\[client-lag\] .*\[OK\]
+info:^\[client-lag\] fps avg=\d+ min=([4-9]\d|\d{3,}) 
 info:^(Started \d+|Stopping) worker threads$
 info:^\[DimensionLeakFix\]
 info:^\[BetterClouds\] No tasks
 info:^Bobby light store:
 info:^Minimap updated server level id
+
+# --- skins, sound, autosave ---
+# Essential hands authlib profiles signed "trusted"; the skin still loads.
+^Failed to verify signature on property Property\[name=textures,
+^Profile contained invalid signature for textures property
+# OpenAL while the sound engine shuts down.
+^Deleting stream buffers: Invalid operation\.$
+# Combat Amenities prints every pair of equip sounds it merges.
+info:^[a-z0-9_.-]+:[a-z0-9_./-]+ and [a-z0-9_.-]+:[a-z0-9_./-]+$
+info:^Saving chunks for level '
+info:^Saving and pausing game\.\.\.$
