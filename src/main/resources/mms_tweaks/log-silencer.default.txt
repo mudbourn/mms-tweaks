@@ -141,3 +141,12 @@ info:^Minimap updated server level id
 info:^[a-z0-9_.-]+:[a-z0-9_./-]+ and [a-z0-9_.-]+:[a-z0-9_./-]+$
 info:^Saving chunks for level '
 info:^Saving and pausing game\.\.\.$
+
+# --- stale block entities, client sync ---
+# A saved block entity whose block is now air; the game drops it and moves on.
+^Tried to load a (DUMMY )?block entity .*Block\{minecraft:air\}
+# The client gets a packet for an entity it has not loaded yet.
+^Received unknown attacker$
+^Received attachment change for unknown target!$
+# Essential's event stream closing when the session ends.
+info:^\[STDERR\]: \[EssentialPatcher\] SSE stream ended: java\.lang\.InterruptedException$
