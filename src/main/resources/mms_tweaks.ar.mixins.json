@@ -14,7 +14,8 @@
     "AbsolutReviveLootGateMixin",
     "AbsolutReviveNotifyMixin",
     "AbsolutReviveRescueTimeMixin",
-    "AbsolutReviveTotemMixin"
+    "AbsolutReviveTotemMixin",
+    "DownedTargetingMixin"
   ],
   "client": [
     "AbsolutReviveBodyFadeMixin",
