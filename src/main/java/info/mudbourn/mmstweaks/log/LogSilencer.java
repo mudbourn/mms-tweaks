@@ -8,14 +8,18 @@ import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -29,7 +33,9 @@ import org.apache.logging.log4j.core.filter.AbstractFilter;
 
 /**
  * Moves known noise out of latest.log and into logs/junk/. The rules are regexes in
- * config/mms_tweaks/log-silencer.txt (written from the bundled default on first run).
+ * config/mms_tweaks/log-silencer.txt (written from the bundled default on first run). Later, rules
+ * new to the bundled default are appended to that file once; log-silencer.seen lists the default rules
+ * already offered, so a rule removed from the file by hand stays removed.
  * A rule matches anywhere in the formatted message. A rule written as info:&lt;regex&gt; only silences
  * INFO, DEBUG and TRACE lines, so broad rules for startup chatter never hide a warning or error.
  * When Uproot is loaded, its dead hooks marked harmless or covered in uproot/dead-hooks.txt are
@@ -215,12 +221,8 @@ public final class LogSilencer extends AbstractFilter {
     }
 
     private static List<Rule> loadRules(Path file) throws IOException {
-        if (!Files.exists(file)) {
-            Files.createDirectories(file.getParent());
-            try (InputStream in = LogSilencer.class.getResourceAsStream("/mms_tweaks/log-silencer.default.txt")) {
-                if (in != null) Files.copy(in, file);
-            }
-        }
+        Files.createDirectories(file.getParent());
+        mergeDefaults(file, file.resolveSibling("log-silencer.seen"));
         List<Rule> rules = new ArrayList<>();
         if (!Files.exists(file)) return rules;
         for (String raw : Files.readAllLines(file, StandardCharsets.UTF_8)) {
@@ -235,6 +237,57 @@ public final class LogSilencer extends AbstractFilter {
             }
         }
         return rules;
+    }
+
+    private static void mergeDefaults(Path file, Path seenFile) throws IOException {
+        List<String> defaults;
+        try (InputStream in = LogSilencer.class.getResourceAsStream("/mms_tweaks/log-silencer.default.txt")) {
+            if (in == null) return;
+            defaults = new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().toList();
+        }
+        List<String> defaultRules = defaults.stream().map(String::strip).filter(LogSilencer::isRule).toList();
+        if (!Files.exists(file)) {
+            Files.write(file, defaults, StandardCharsets.UTF_8);
+            Files.write(seenFile, defaultRules, StandardCharsets.UTF_8);
+            return;
+        }
+        Set<String> present = new HashSet<>();
+        Files.readAllLines(file, StandardCharsets.UTF_8).forEach(l -> present.add(l.strip()));
+        Set<String> seen = new LinkedHashSet<>();
+        if (Files.exists(seenFile)) {
+            Files.readAllLines(seenFile, StandardCharsets.UTF_8).forEach(l -> seen.add(l.strip()));
+        }
+        List<String> added = new ArrayList<>();
+        List<String> comments = new ArrayList<>();
+        for (String raw : defaults) {
+            String line = raw.strip();
+            if (line.startsWith("#") && !line.startsWith("# ---")) {
+                comments.add(raw);
+                continue;
+            }
+            if (isRule(line) && !present.contains(line) && !seen.contains(line)) {
+                added.addAll(comments);
+                added.add(raw);
+            }
+            comments.clear();
+        }
+        if (!added.isEmpty()) {
+            List<String> out = new ArrayList<>();
+            out.add("");
+            out.add("# --- added from the mms-tweaks default " + LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE) + " ---");
+            out.addAll(added);
+            Files.write(
+                file,
+                out,
+                StandardCharsets.UTF_8,
+                StandardOpenOption.APPEND);
+        }
+        seen.addAll(defaultRules);
+        Files.write(seenFile, seen, StandardCharsets.UTF_8);
+    }
+
+    private static boolean isRule(String line) {
+        return !line.isEmpty() && !line.startsWith("#");
     }
 
     /** Uproot dead hooks whose reason starts with "harmless" or "covered", as {owner/with/slashes, handler or *}. */

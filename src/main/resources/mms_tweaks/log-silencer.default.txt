@@ -17,6 +17,8 @@ Non-directory entry .*resourcepacks/
 
 # --- worldgen ---
 Trying to mark a block for post processing @ .*but this operation is not supported
+# Harmless: structure sets the structure config does not list (orpiment, kobolds, ddd).
+^Structure sets are missing from config: \[
 
 # --- mixin bootstrap ---
 Reference map '.*' for .* could not be read
