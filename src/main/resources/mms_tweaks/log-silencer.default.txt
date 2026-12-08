@@ -152,3 +152,9 @@ info:^Saving and pausing game\.\.\.$
 ^Received attachment change for unknown target!$
 # Essential's event stream closing when the session ends.
 info:^\[STDERR\]: \[EssentialPatcher\] SSE stream ended: java\.lang\.InterruptedException$
+# --- server-side noise seen on MMS Live (added 2026-12-07) ---
+# Stackable looks items up as blocks first; the item override still applies
+No such block exists with the key .* skipping stack size modification
+# client-only mixins that have no target on a dedicated server
+^@Mixin target net\.minecraft\.client\..* was not found (mob-ai-tweaks|owo|resourcefullib)\.mixins\.json
+^Dead hook: .*(MainMixin\.afterQuiltHook|AnvilMenuMixin\.mixinMaxInt)
