@@ -1,13 +1,18 @@
 package info.mudbourn.mmstweaks;
 
 import info.mudbourn.mmstweaks.command.MmsCommands;
+import info.mudbourn.mmstweaks.command.TestingCommands;
+import info.mudbourn.mmstweaks.ghast.GhastBoost;
+import info.mudbourn.mmstweaks.log.LogSilencer;
 import info.mudbourn.mmstweaks.loops.DatapackLoops;
 import info.mudbourn.mmstweaks.net.DownedStatus;
 import info.mudbourn.mmstweaks.net.SelfReviveRequest;
 import info.mudbourn.mmstweaks.revive.Downed;
 import info.mudbourn.mmstweaks.revive.NightsSurvived;
 import info.mudbourn.mmstweaks.revive.SelfRevives;
+import info.mudbourn.mmstweaks.sleep.SleepWarp;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
@@ -23,15 +28,23 @@ public class MmsTweaks implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(
-            server -> info.mudbourn.mmstweaks.log.LogSilencer.summary("World ready")
+        ServerLifecycleEvents.SERVER_STARTED.register(
+            server -> LogSilencer.summary("World ready")
         );
-        PayloadTypeRegistry.serverboundPlay().register(SelfReviveRequest.TYPE, SelfReviveRequest.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(DownedStatus.TYPE, DownedStatus.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(
+            SelfReviveRequest.TYPE,
+            SelfReviveRequest.CODEC
+        );
+        PayloadTypeRegistry.clientboundPlay().register(
+            DownedStatus.TYPE,
+            DownedStatus.CODEC
+        );
+        GhastBoost.register();
+        SleepWarp.register();
         SelfRevives.register();
         NightsSurvived.register();
         DatapackLoops.register();
-        info.mudbourn.mmstweaks.command.TestingCommands.register();
+        TestingCommands.register();
         MmsCommands.register();
         if (FabricLoader.getInstance().isModLoaded("absolutrevive")) {
             ServerPlayNetworking.registerGlobalReceiver(

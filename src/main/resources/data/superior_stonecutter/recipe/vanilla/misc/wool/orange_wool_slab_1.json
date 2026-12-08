@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": [
+    "minecraft:orange_wool_stairs"
+  ],
+  "result": {
+    "id": "minecraft:orange_wool_slab",
+    "count": 1
+  }
+}

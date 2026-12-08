@@ -5,18 +5,37 @@
   "mixins": [
     "loops.DatapackLoopBlockMixin",
     "loops.StonecutterDamageMixin",
+    "anvil.AnvilMenuMixin",
+    "anvil.EnchantmentMenuMixin",
+    "anvil.PlayerEnchantMixin",
+    "anvil.ServerPlayerAccessor",
+    "slimes.SlimeSpawnMixin",
+    "sleep.PlayerSleepMixin",
+    "sleep.ServerLevelInvoker",
+    "sleep.ServerLevelSleepMixin",
     "PlayerDisplayNameMixin",
     "ServerPlayerGameModeMixin",
     "ServerPlayerTabMixin",
     "water.EntityCurrentMixin",
-    "water.SwimSpeedMixin"
+    "water.SwimSpeedMixin",
+    "golem.CopperGolemMixin",
+    "golem.TransportItemsBetweenContainersMixin"
   ],
   "client": [
     "CameraCarryMixin",
+    "anvil.AnvilScreenMixin",
+    "chathistory.ChatComponentMixin",
+    "fastping.AddressResolverMixin",
     "DeathScreenAccessor",
     "GuiSlainScreenMixin",
     "MusicManagerAccessor",
-    "MusicManagerHoldMixin"
+    "MusicManagerHoldMixin",
+    "language.ChunkStorageAccessor",
+    "language.ClientChunkCacheAccessor",
+    "language.LanguageSelectScreenMixin",
+    "language.SignTextAccessor",
+    "language.TextDisplayAccessor",
+    "locator.HudMixin"
   ],
   "injectors": {
     "defaultRequire": 1

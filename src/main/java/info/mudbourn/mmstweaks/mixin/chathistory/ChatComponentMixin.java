@@ -1,0 +1,44 @@
+package info.mudbourn.mmstweaks.mixin.chathistory;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.client.gui.components.ChatComponent;
+import net.minecraft.util.ArrayListDeque;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(ChatComponent.class)
+public abstract class ChatComponentMixin {
+
+    private static final int MMS_TWEAKS$HISTORY = 16384;
+
+    @WrapOperation(
+        method = "<init>",
+        at = @At(
+            value = "NEW",
+            args = "class=net/minecraft/util/ArrayListDeque"
+        )
+    )
+    private ArrayListDeque<String> mmsTweaks$widenQueue(
+        int capacity,
+        Operation<ArrayListDeque<String>> original
+    ) {
+        return original.call(MMS_TWEAKS$HISTORY);
+    }
+
+    @ModifyExpressionValue(
+        method = {
+            "addMessageToDisplayQueue",
+            "addMessageToQueue",
+            "addRecentChat"
+        },
+        at = @At(
+            value = "CONSTANT",
+            args = "intValue=100"
+        )
+    )
+    private int mmsTweaks$widenHistory(int original) {
+        return original == 100 ? MMS_TWEAKS$HISTORY : original;
+    }
+}

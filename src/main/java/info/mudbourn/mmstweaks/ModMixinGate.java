@@ -7,9 +7,6 @@ import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
-/**
- * Applies a mixin config only when every named mod is loaded.
- */
 public abstract class ModMixinGate implements IMixinConfigPlugin {
 
     private final boolean present;

@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "furnish"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "minecraft:iron_axe",
+    "c": "#c:player_workstations/crafting_tables",
+    "l": "#minecraft:logs",
+    "p": "#minecraft:planks",
+    "s": "minecraft:shears"
+  },
+  "pattern": [
+    "a s",
+    "ppp",
+    "lcl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "furnish:furniture_workbench"
+  }
+}

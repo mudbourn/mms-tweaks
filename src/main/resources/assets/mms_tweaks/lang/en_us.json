@@ -3,6 +3,7 @@
   "mms_tweaks.absolutrevive.downed": "%s is down!",
   "key.category.mms_tweaks.mms_tweaks": "MMS Tweaks",
   "key.mms_tweaks.self_revive": "Self revive (hold)",
+  "death.attack.stonecutter": "%1$s cut itself to death with a Stonecutter",
   "death.attack.mms_tweaks.succumbed": "%1$s succumbed to their wounds",
   "death.attack.mms_tweaks.succumbed.player": "%1$s succumbed to their wounds",
   "mms_tweaks.downed.waiting": "Waiting for rescue...",
