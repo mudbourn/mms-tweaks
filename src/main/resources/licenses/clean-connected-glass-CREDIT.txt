@@ -1,0 +1,2 @@
+Clean Connected Glass by 1_jammy.
+Bundled in assets/mms_tweaks/optifine/ctm (tinted glass pane entry removed). Needs Continuity.

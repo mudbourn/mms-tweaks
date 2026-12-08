@@ -39,6 +39,7 @@
     "absolutrevive": "*"
   },
   "suggests": {
+    "continuity": "*",
     "cinematic_respawn": "*",
     "youwereslain": "*",
     "thirdpersondeath": "*",
