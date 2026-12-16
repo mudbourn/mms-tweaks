@@ -19,6 +19,7 @@
     "inventory.ContainerClickResyncMixin",
     "water.EntityCurrentMixin",
     "water.SwimSpeedMixin",
+    "ghast.HappyGhastMixin",
     "golem.CopperGolemMixin",
     "golem.TransportItemsBetweenContainersMixin"
   ],

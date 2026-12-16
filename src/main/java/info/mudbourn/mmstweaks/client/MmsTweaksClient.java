@@ -3,7 +3,6 @@ package info.mudbourn.mmstweaks.client;
 import info.mudbourn.mmstweaks.client.camera.CameraGlue;
 import info.mudbourn.mmstweaks.client.credits.MenuCredits;
 import info.mudbourn.mmstweaks.client.drift.FlightDrift;
-import info.mudbourn.mmstweaks.client.ghast.GhastSprintHook;
 import info.mudbourn.mmstweaks.client.revive.SelfReviveHold;
 import info.mudbourn.mmstweaks.client.slain.JingleCommand;
 import info.mudbourn.mmstweaks.client.slain.SlainFlow;
@@ -24,7 +23,6 @@ public class MmsTweaksClient implements ClientModInitializer {
         JingleCommand.register();
         WaterDebug.register();
         MenuCredits.register();
-        GhastSprintHook.register();
         FlightDrift.register();
         if (loader.isModLoaded("absolutrevive")) {
             SelfReviveHold.register();
