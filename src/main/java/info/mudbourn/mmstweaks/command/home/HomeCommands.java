@@ -22,12 +22,11 @@ public final class HomeCommands {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("home")
-            .requires(Tiers.atLeast(Tier.PLAYER))
+            .requires(Tiers.atLeast(Tier.MODERATOR))
             .executes(HomeCommands::go)
             .then(Commands.literal("set")
                 .executes(HomeCommands::set))
             .then(Commands.argument("owner", StringArgumentType.word())
-                .requires(Tiers.atLeast(Tier.MODERATOR))
                 .suggests(Targets.KNOWN_NAMES)
                 .executes(HomeCommands::visit)));
     }

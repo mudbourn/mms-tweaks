@@ -38,6 +38,9 @@
     "fabric-api": "*",
     "absolutrevive": "*"
   },
+  "recommends": {
+    "mms_gameplay": "*"
+  },
   "suggests": {
     "continuity": "*",
     "cinematic_respawn": "*",

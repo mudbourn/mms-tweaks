@@ -3,12 +3,8 @@
   "package": "info.mudbourn.mmstweaks.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "command.CommandNodeAccessor",
     "loops.DatapackLoopBlockMixin",
-    "loops.StonecutterDamageMixin",
-    "anvil.AnvilMenuMixin",
-    "anvil.EnchantmentMenuMixin",
-    "anvil.PlayerEnchantMixin",
-    "anvil.ServerPlayerAccessor",
     "slimes.SlimeSpawnMixin",
     "sleep.PlayerSleepMixin",
     "sleep.ServerLevelInvoker",
@@ -16,16 +12,10 @@
     "PlayerDisplayNameMixin",
     "ServerPlayerGameModeMixin",
     "ServerPlayerTabMixin",
-    "inventory.ContainerClickResyncMixin",
-    "water.EntityCurrentMixin",
-    "water.SwimSpeedMixin",
-    "ghast.HappyGhastMixin",
-    "golem.CopperGolemMixin",
-    "golem.TransportItemsBetweenContainersMixin"
+    "inventory.ContainerClickResyncMixin"
   ],
   "client": [
     "CameraCarryMixin",
-    "anvil.AnvilScreenMixin",
     "chathistory.ChatComponentMixin",
     "fastping.AddressResolverMixin",
     "DeathScreenAccessor",

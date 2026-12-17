@@ -2,7 +2,6 @@ package info.mudbourn.mmstweaks;
 
 import info.mudbourn.mmstweaks.command.MmsCommands;
 import info.mudbourn.mmstweaks.command.TestingCommands;
-import info.mudbourn.mmstweaks.ghast.GhastBoost;
 import info.mudbourn.mmstweaks.log.LogSilencer;
 import info.mudbourn.mmstweaks.loops.DatapackLoops;
 import info.mudbourn.mmstweaks.net.DownedStatus;
@@ -39,7 +38,6 @@ public class MmsTweaks implements ModInitializer {
             DownedStatus.TYPE,
             DownedStatus.CODEC
         );
-        GhastBoost.register();
         SleepWarp.register();
         SelfRevives.register();
         NightsSurvived.register();

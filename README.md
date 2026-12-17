@@ -5,6 +5,10 @@ Java 25). It ties AbsolutRevive, You Were Slain, Third Person Death and
 Cinematic Respawn into one sequence. Mods not built for 26.3 are expected to
 run through `mms-uproot`.
 
+Survival and progression changes (anvils, water currents, happy ghasts, copper
+golems, stonecutters and recipes) live in `mms-gameplay`, which needs MMS Tweaks
+0.2.6 or newer when both are installed.
+
 ## Flow
 
 1. A player goes down. AbsolutRevive's HUD takes over and lists their options.
@@ -36,16 +40,22 @@ through the bot token and guild in `config/mms_tweaks/commands.json` and the
 Discord Integration link file. Players with no link, or a Discord that cannot
 be reached, fall back to the last cached tier, then to player.
 
-- Player: `/home`, `/home set`, `/enderchest` (`/ec`, `/echest`), `/workbench`,
-  `/stonecutter`, `/grindstone`, `/trash`, `/afk`, `/rules`, `/suicide`,
-  `/gametime`, `/deathpos`, `/hat`.
+- Player: `/enderchest` (`/ec`, `/echest`), `/workbench`, `/stonecutter`,
+  `/grindstone`, `/trash`, `/afk`, `/rules`, `/suicide`, `/gametime`,
+  `/deathpos`, `/hat`.
 - Temp mod: `/invsee`, `/near`, `/top`, `/deathpos <player>`, `/coords <player>`,
   `/lastpos <player>`.
 - Moderator: `/fly`, `/flyspeed`, `/god`, `/heal`, `/feed`, `/repair`,
   `/extinguish`, `/rtp`, `/nick`, `/day`, `/night`, `/gm`, `/dimension`,
-  `/enderchest <player>`, `/home <player>`, `/deathpos tp`, `/smelt`,
-  `/disenchant`, `/rename`, `/killitems`.
+  `/enderchest <player>`, `/home`, `/home set`, `/home <player>`,
+  `/deathpos tp`, `/smelt`, `/disenchant`, `/rename`, `/killitems`.
 - Admin: `/rules reload`, `/mmstier`.
+
+Teleporting is for staff only. `TeleportGate` runs after every mod has
+registered its commands and raises `/home`, `/back`, `/bed`, `/spawn`, `/warp`,
+`/tpa` and `/tpahere` to moderator, including the copies under
+`/essentialcommands`. Players can still answer a staff request with `/tpaccept`
+or `/tpdeny`.
 
 ## Build
 
