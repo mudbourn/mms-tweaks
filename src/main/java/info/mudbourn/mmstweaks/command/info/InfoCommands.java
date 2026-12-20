@@ -15,7 +15,11 @@ import info.mudbourn.mmstweaks.command.tier.Tier;
 import info.mudbourn.mmstweaks.command.tier.Tiers;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
@@ -43,6 +47,9 @@ public final class InfoCommands {
                 .requires(Tiers.atLeast(Tier.TEMP_MOD))
                 .suggests(Targets.KNOWN_NAMES)
                 .executes(ctx -> showDeath(ctx, Targets.knownUuid(ctx, "owner")))));
+        dispatcher.register(Commands.literal("death")
+            .requires(Tiers.atLeast(Tier.PLAYER))
+            .executes(InfoCommands::recoverDeath));
         dispatcher.register(Commands.literal("coords")
             .requires(Tiers.atLeast(Tier.TEMP_MOD))
             .then(Commands.argument("player", EntityArgument.player())
@@ -69,6 +76,46 @@ public final class InfoCommands {
         }
         Msg.ok(ctx, "Last death: " + spot.describe());
         return 1;
+    }
+
+    private static int recoverDeath(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        Spot spot = TweaksData.get().deaths.get(player.getUUID().toString());
+        if (spot == null) {
+            spot = player.getLastDeathLocation()
+                .map(pos -> new Spot(
+                    pos.dimension().identifier().toString(),
+                    pos.pos().getX() + 0.5,
+                    pos.pos().getY(),
+                    pos.pos().getZ() + 0.5,
+                    0F,
+                    0F))
+                .orElseThrow(() -> Msg.fail("No death position recorded"));
+        }
+        int x = (int) Math.floor(spot.x());
+        int y = (int) Math.floor(spot.y());
+        int z = (int) Math.floor(spot.z());
+        String coords = x + " " + y + " " + z;
+        player.sendSystemMessage(Component.literal("Last death: " + spot.describe() + " ")
+            .append(Component.literal("[Copy]")
+                .withStyle(style -> style
+                    .withColor(ChatFormatting.AQUA)
+                    .withClickEvent(new ClickEvent.CopyToClipboard(coords))
+                    .withHoverEvent(new HoverEvent.ShowText(Component.literal("Copy " + coords))))));
+        // OPEN Xaero's Minimap reads this line from chat and offers to add the waypoint
+        player.sendSystemMessage(Component.literal(
+            "xaero-waypoint:Death:D:" + x + ":" + y + ":" + z + ":12:false:0:Internal-" + xaeroDim(spot.dim()) + "-waypoints"));
+        // END
+        return 1;
+    }
+
+    private static String xaeroDim(String dim) {
+        return switch (dim) {
+            case "minecraft:overworld" -> "overworld";
+            case "minecraft:the_nether" -> "the_nether";
+            case "minecraft:the_end" -> "the_end";
+            default -> "dim%" + dim.replace(':', '$');
+        };
     }
 
     private static int teleportToDeath(CommandContext<CommandSourceStack> ctx, String uuid) throws CommandSyntaxException {

@@ -42,7 +42,7 @@ be reached, fall back to the last cached tier, then to player.
 
 - Player: `/enderchest` (`/ec`, `/echest`), `/workbench`, `/stonecutter`,
   `/grindstone`, `/trash`, `/afk`, `/rules`, `/suicide`, `/gametime`,
-  `/deathpos`, `/hat`.
+  `/death`, `/deathpos`, `/hat`.
 - Temp mod: `/invsee`, `/near`, `/top`, `/deathpos <player>`, `/coords <player>`,
   `/lastpos <player>`.
 - Moderator: `/fly`, `/flyspeed`, `/god`, `/heal`, `/feed`, `/repair`,
