@@ -5,7 +5,9 @@ import info.mudbourn.mmstweaks.command.TestingCommands;
 import info.mudbourn.mmstweaks.log.LogSilencer;
 import info.mudbourn.mmstweaks.loops.DatapackLoops;
 import info.mudbourn.mmstweaks.net.DownedStatus;
+import info.mudbourn.mmstweaks.net.RoundsQuipSeen;
 import info.mudbourn.mmstweaks.net.SelfReviveRequest;
+import info.mudbourn.mmstweaks.revive.DeathMilestones;
 import info.mudbourn.mmstweaks.revive.Downed;
 import info.mudbourn.mmstweaks.revive.NightsSurvived;
 import info.mudbourn.mmstweaks.revive.SelfRevives;
@@ -34,6 +36,10 @@ public class MmsTweaks implements ModInitializer {
             SelfReviveRequest.TYPE,
             SelfReviveRequest.CODEC
         );
+        PayloadTypeRegistry.serverboundPlay().register(
+            RoundsQuipSeen.TYPE,
+            RoundsQuipSeen.CODEC
+        );
         PayloadTypeRegistry.clientboundPlay().register(
             DownedStatus.TYPE,
             DownedStatus.CODEC
@@ -41,6 +47,7 @@ public class MmsTweaks implements ModInitializer {
         SleepWarp.register();
         SelfRevives.register();
         NightsSurvived.register();
+        DeathMilestones.register();
         DatapackLoops.register();
         TestingCommands.register();
         MmsCommands.register();

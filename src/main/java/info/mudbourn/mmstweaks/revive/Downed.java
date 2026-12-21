@@ -2,6 +2,7 @@ package info.mudbourn.mmstweaks.revive;
 
 import goetic.mods.absolutrevive.common.damagesystem.PlayerDamageModel;
 import goetic.mods.absolutrevive.common.util.CommonUtils;
+import info.mudbourn.mmstweaks.DeathAdvancements;
 import info.mudbourn.mmstweaks.MmsTweaks;
 import info.mudbourn.mmstweaks.net.DownedStatus;
 import java.util.HashMap;
@@ -19,9 +20,6 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.gamerules.GameRules;
 
-/**
- * Server side of going down: the downed status, the self revive budget and succumbing to wounds.
- */
 public final class Downed {
 
     public static final ResourceKey<DamageType> SUCCUMBED = ResourceKey.create(Registries.DAMAGE_TYPE, MmsTweaks.id("succumbed"));
@@ -34,7 +32,6 @@ public final class Downed {
 
     private Downed() {}
 
-    // Downed players can only be searched while keepInventory is on.
     public static boolean lootable(Player target) {
         return target.level() instanceof ServerLevel level && level.getGameRules().get(GameRules.KEEP_INVENTORY);
     }
@@ -65,7 +62,9 @@ public final class Downed {
 
         used++;
         SelfRevives.set(player, used);
-        model.rescueFromCriticalState(player);
+
+        if (model.rescueFromCriticalState(player)) DeathAdvancements.SELF_REVIVE.grant(player);
+
         ChatFormatting tone = used >= SelfRevives.LIMIT ? ChatFormatting.RED : ChatFormatting.WHITE;
         player.sendOverlayMessage(Component.translatable("mms_tweaks.downed.recovered").withStyle(tone));
     }

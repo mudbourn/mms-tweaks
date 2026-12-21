@@ -1,19 +1,18 @@
 package info.mudbourn.mmstweaks.client.slain;
 
 import info.mudbourn.mmstweaks.MmsTweaks;
+import info.mudbourn.mmstweaks.net.RoundsQuipSeen;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 
-/**
- * The game over jingles, each with the second its tail falls silent and four headlines tied to it.
- */
 public final class Jingles {
 
     public static final int MESSAGES = 4;
@@ -56,14 +55,12 @@ public final class Jingles {
         return ALL.stream().map(Jingle::id).toList();
     }
 
-    // Makes the next death play this jingle with this quip.
     public static boolean force(String id, int quip) {
         forced = ALL.stream().filter(jingle -> jingle.id().equals(id)).findFirst().orElse(null);
         forcedQuip = quip;
         return forced != null;
     }
 
-    // Picks a jingle that did not play in the last five deaths.
     public static Jingle pick(RandomSource random) {
         List<Jingle> open = ALL.stream().filter(jingle -> !RECENT.contains(jingle)).toList();
         Jingle picked = forced != null ? forced : open.get(random.nextInt(open.size()));
@@ -85,13 +82,17 @@ public final class Jingles {
             return MmsTweaks.id("gameover." + id);
         }
 
-        // Picks a headline that did not show in this jingle's last three plays.
         public Component headline(RandomSource random, int nights) {
             Deque<Integer> recent = RECENT_QUIPS.computeIfAbsent(id, key -> new ArrayDeque<>());
             List<Integer> open = IntStream.range(0, MESSAGES).boxed().filter(index -> !recent.contains(index)).toList();
             int picked = forcedQuip >= 0 ? forcedQuip : open.get(random.nextInt(open.size()));
             forcedQuip = -1;
             remember(recent, picked, QUIP_COOLDOWN);
+
+            if (id.equals("cod") && picked == 0 && ClientPlayNetworking.canSend(RoundsQuipSeen.TYPE)) {
+                ClientPlayNetworking.send(new RoundsQuipSeen());
+            }
+
             return Component.translatable("mms_tweaks.slain." + id + "." + picked, nights);
         }
     }
