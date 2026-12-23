@@ -57,6 +57,10 @@ registered its commands and raises `/home`, `/back`, `/bed`, `/spawn`, `/warp`,
 `/essentialcommands`. Players can still answer a staff request with `/tpaccept`
 or `/tpdeny`.
 
+## World
+
+Clay falls like sand when nothing holds it up.
+
 ## Build
 
 ```bash

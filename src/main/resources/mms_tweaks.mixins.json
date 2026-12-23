@@ -3,6 +3,7 @@
   "package": "info.mudbourn.mmstweaks.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "clay.FallingClayMixin",
     "command.CommandNodeAccessor",
     "loops.DatapackLoopBlockMixin",
     "slimes.SlimeSpawnMixin",
