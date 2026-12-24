@@ -11,13 +11,41 @@
     "sleep.ServerLevelInvoker",
     "sleep.ServerLevelSleepMixin",
     "PlayerDisplayNameMixin",
+    "chat.ChatSessionMixin",
+    "chat.PlayerListMixin",
+    "chat.ServerboundChatCommandSignedPacketMixin",
+    "chat.ServerboundChatPacketMixin",
+    "chat.UnsignedSendMixin",
     "ServerPlayerGameModeMixin",
     "ServerPlayerTabMixin",
-    "inventory.ContainerClickResyncMixin"
+    "inventory.ContainerClickResyncMixin",
+    "playerlist.LatencyBroadcastMixin",
+    "playerlist.LatencyProbeMixin"
   ],
   "client": [
     "CameraCarryMixin",
+    "ChatEmojiMixin",
+    "ChatEmojiSuggestionsMixin",
     "chathistory.ChatComponentMixin",
+    "chat.ChatComponentAccessor",
+    "chat.ChatLineOffsetMixin",
+    "chat.ChatListenerMixin",
+    "chat.ChatPipelineMixin",
+    "chat.ChatScreenMixin",
+    "chat.ChatSendingMixin",
+    "chat.ChatSessionAccessor",
+    "chat.ChatSigningListenerMixin",
+    "chat.DeleteChatMixin",
+    "chat.GuiMessageTagMixin",
+    "chat.GuiMessageMixin",
+    "chat.LoginSecureChatMixin",
+    "chat.PlayerGlyphProviderMixin",
+    "chat.PlayerHeadSpriteMixin",
+    "chat.SecureOnlyOptionMixin",
+    "chat.SecureOnlyWidgetMixin",
+    "chat.SocialEntryMixin",
+    "chat.ProfileKeyMixin",
+    "chat.SuggestionHeadsMixin",
     "fastping.AddressResolverMixin",
     "DeathScreenAccessor",
     "GuiSlainScreenMixin",
@@ -26,7 +54,11 @@
     "language.LanguageSelectScreenMixin",
     "language.SignTextAccessor",
     "language.TextDisplayAccessor",
-    "locator.HudMixin"
+    "locator.HudMixin",
+    "playerlist.HudMixin"
+  ],
+  "server": [
+    "chat.DedicatedServerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

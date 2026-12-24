@@ -29,7 +29,7 @@
     "mms_tweaks.ar.mixins.json",
     "mms_tweaks.cr.mixins.json",
     "mms_tweaks.xaero.mixins.json",
-    "mms_tweaks.chatpatches.mixins.json"
+    "mms_tweaks.brewinchat.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.20.1",
@@ -50,7 +50,13 @@
     "perspective_api": "*",
     "trinkets": "*",
     "cosmeticarmor": "*",
-    "xaerominimap": "*",
-    "chatpatches": "*"
+    "xaerominimap": "*"
+  },
+  "breaks": {
+    "chatpatches": "*",
+    "chatanimation": "*",
+    "chat_heads": "*",
+    "nochatreports": "*",
+    "styledplayerlist": "*"
   }
 }

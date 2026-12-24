@@ -134,5 +134,14 @@
         "stream": true
       }
     ]
+  },
+  "chat.delete": {
+    "subtitle": "subtitles.mms_tweaks.chat.delete",
+    "sounds": [
+      {
+        "name": "minecraft:block.lava.extinguish",
+        "type": "event"
+      }
+    ]
   }
 }

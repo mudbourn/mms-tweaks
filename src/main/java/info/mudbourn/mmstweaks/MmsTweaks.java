@@ -1,12 +1,16 @@
 package info.mudbourn.mmstweaks;
 
+import info.mudbourn.mmstweaks.chat.UnsignedChat;
 import info.mudbourn.mmstweaks.command.MmsCommands;
 import info.mudbourn.mmstweaks.command.TestingCommands;
 import info.mudbourn.mmstweaks.log.LogSilencer;
 import info.mudbourn.mmstweaks.loops.DatapackLoops;
+import info.mudbourn.mmstweaks.net.ChatReportsOff;
 import info.mudbourn.mmstweaks.net.DownedStatus;
 import info.mudbourn.mmstweaks.net.RoundsQuipSeen;
 import info.mudbourn.mmstweaks.net.SelfReviveRequest;
+import info.mudbourn.mmstweaks.playerlist.PlayerListCommands;
+import info.mudbourn.mmstweaks.playerlist.TabList;
 import info.mudbourn.mmstweaks.revive.DeathMilestones;
 import info.mudbourn.mmstweaks.revive.Downed;
 import info.mudbourn.mmstweaks.revive.NightsSurvived;
@@ -44,6 +48,11 @@ public class MmsTweaks implements ModInitializer {
             DownedStatus.TYPE,
             DownedStatus.CODEC
         );
+        PayloadTypeRegistry.clientboundPlay().register(
+            ChatReportsOff.TYPE,
+            ChatReportsOff.CODEC
+        );
+        UnsignedChat.register();
         SleepWarp.register();
         SelfRevives.register();
         NightsSurvived.register();
@@ -51,6 +60,8 @@ public class MmsTweaks implements ModInitializer {
         DatapackLoops.register();
         TestingCommands.register();
         MmsCommands.register();
+        TabList.register();
+        PlayerListCommands.register();
         if (FabricLoader.getInstance().isModLoaded("absolutrevive")) {
             ServerPlayNetworking.registerGlobalReceiver(
                 SelfReviveRequest.TYPE,

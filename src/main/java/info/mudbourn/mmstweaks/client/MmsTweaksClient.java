@@ -1,6 +1,8 @@
 package info.mudbourn.mmstweaks.client;
 
 import info.mudbourn.mmstweaks.client.camera.CameraGlue;
+import info.mudbourn.mmstweaks.client.chat.ChatLog;
+import info.mudbourn.mmstweaks.client.chat.ChatReportsToast;
 import info.mudbourn.mmstweaks.client.credits.MenuCredits;
 import info.mudbourn.mmstweaks.client.drift.FlightDrift;
 import info.mudbourn.mmstweaks.client.revive.SelfReviveHold;
@@ -23,6 +25,8 @@ public class MmsTweaksClient implements ClientModInitializer {
         JingleCommand.register();
         MenuCredits.register();
         FlightDrift.register();
+        ChatLog.register();
+        ChatReportsToast.register();
         if (loader.isModLoaded("absolutrevive")) {
             SelfReviveHold.register();
         }

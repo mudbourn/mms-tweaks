@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "package": "info.mudbourn.mmstweaks.mixin.brewinchat",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "info.mudbourn.mmstweaks.BrewinChatMixinGate",
+  "client": [
+    "TipsyReaderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
